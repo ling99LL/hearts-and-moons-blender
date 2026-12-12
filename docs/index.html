@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红心与月相 · 从一张插画到 2.5D 动画</title>
+<meta name="description" content="在 Blender 里让一张插画动起来。三分钟中文教程，交互贴图对照，V1 与 V2 同步回放，以及可编辑的完整工程。">
+<meta name="theme-color" content="#160e1b">
+<meta property="og:title" content="红心与月相 · 一张插画的 2.5D 实验"><meta property="og:image" content="https://ling99ll.github.io/hearts-and-moons-blender/images/tutorial.jpg">
+<link rel="icon" href="seal.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M4 17v4h16v-4"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><path d="M15 5V2H2v13h3M8 8h13v13H8z"/></symbol>
+ <symbol id="star" viewBox="-12 -12 24 24"><path fill="currentColor" stroke="none" d="M0-12Q.8-.8 10 0 1 1 0 12-1 1-10 0-.8-.8 0-12"/></symbol>
+</svg>
+<div class="top">
+<header class="wrap"><a href="#home" class="brand"><img src="seal.svg" width="30" height="35" alt="">Hearts &amp; Moons</a>
+<nav aria-label="页内导航"><a href="#film">教程</a><a href="#layers">贴图</a><a href="#compare">对照</a><a href="#download">下载</a></nav>
+<a class="github" href="https://github.com/ling99LL/hearts-and-moons-blender">GitHub <span>↗</span></a></header>
+<main id="home" class="hero wrap">
+<div class="intro">
+<div class="eyebrow"><i></i> Blender 5.3　/　EEVEE</div>
+<h1>红心与月相</h1>
+<p class="lead">从一张插画到 2.5D 动画</p>
+<div class="phases" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<p class="deck">镜头绕过牌面，皇冠浮出菱格，光沿着发丝滑动。<br>用三张贴图和八盏灯，做一个六秒循环。</p></div>
+<div class="exhibit">
+<svg viewBox="-320 -320 640 640" class="orbit" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width=".75"><circle r="279"/><circle r="289" stroke-dasharray="1 6"/><circle r="310"/>
+<ellipse rx="319" ry="120" transform="rotate(-31)" /><ellipse rx="319" ry="120" transform="rotate(32)" opacity=".5"/></g>
+<g fill="currentColor"><path transform="rotate(0) translate(279 0)" d="M-5 0 0-7 5 0 0 7Z"/><path transform="rotate(45) translate(279 0)" d="M-5 0 0-7 5 0 0 7Z"/><path transform="rotate(90) translate(279 0)" d="M-5 0 0-7 5 0 0 7Z"/><path transform="rotate(135) translate(279 0)" d="M-5 0 0-7 5 0 0 7Z"/><path transform="rotate(180) translate(279 0)" d="M-5 0 0-7 5 0 0 7Z"/><path transform="rotate(225) translate(279 0)" d="M-5 0 0-7 5 0 0 7Z"/><path transform="rotate(270) translate(279 0)" d="M-5 0 0-7 5 0 0 7Z"/><path transform="rotate(315) translate(279 0)" d="M-5 0 0-7 5 0 0 7Z"/></g></svg>
+<svg class="spark s1"><use href="#star"/></svg><svg class="spark s2"><use href="#star"/></svg><svg class="spark s3"><use href="#star"/></svg>
+<video id="loop" aria-label="红心与月相 V2 六秒循环" autoplay muted loop playsinline preload="auto" poster="images/loop.jpg" src="media/loop.mp4"></video>
+<button type="button" id="toggle" aria-label="暂停动画"><svg><use href="#pause"/></svg></button>
+</div>
+<div class="actions"><a href="#film" class="btn start"><svg><use href="#play"/></svg>观看教程 <small>03:00</small></a>
+<a class="under" href="https://github.com/ling99LL/hearts-and-moons-blender/releases/download/v1.0.0/hearts-and-moons-blender.zip"><svg><use href="#down"/></svg>下载完整工程</a></div>
+</main></div>
+<section class="wrap" id="film">
+<div class="kicker">01　 /　 Making of</div><div class="linehead"><h2>三分钟，拆开这张牌</h2><a href="https://github.com/ling99LL/hearts-and-moons-blender/releases/download/v1.0.0/Hearts-and-Moons-1080p.mp4" class="under"><svg><use href="#down"/></svg>下载 1080p 成片</a></div>
+<div class="movie"><video id="tutorial" aria-label="三分钟制作教程，含普通话旁白和中文字幕" width="1280" height="720" src="media/tutorial.mp4" controls playsinline preload="metadata" poster="images/tutorial.jpg"></video>
+<div class="chapters" aria-label="按章节播放"><button data-seek="0"><time>00:00</time>成果展示</button>
+<button data-seek="12"><time>00:12</time>四层拆解</button>
+<button data-seek="28"><time>00:28</time>深度贴图</button>
+<button data-seek="48"><time>00:48</time>法线贴图</button>
+<button data-seek="68"><time>01:08</time>粗糙度贴图</button>
+<button data-seek="88"><time>01:28</time>节点与 UV</button>
+<button data-seek="113"><time>01:53</time>变形修正</button>
+<button data-seek="135"><time>02:15</time>动态布光</button>
+<button data-seek="159"><time>02:39</time>两版对照</button>
+<button data-seek="174"><time>02:54</time>工程下载</button></div></div>
+<div class="caption"><span>普通话 · 小米 MiMo V2.5 TTS「冰糖」</span><a href="https://github.com/ling99LL/hearts-and-moons-blender/releases/download/v1.0.0/zh-CN.srt">中文字幕 SRT　↓</a></div>
+</section>
+<div class="band"><section id="layers" class="wrap">
+<div class="art"><div class="window"><img id="artwork" src="images/depth.jpg" alt="深度贴图" decoding="async"></div><div class="caption"><span id="dims">3392 × 4794</span><a id="source" href="https://github.com/ling99LL/hearts-and-moons-blender/blob/main/assets/maps/depth.jpg">查看原文件 ↗</a></div></div>
+<div class="inspect"><div class="kicker">02　 /　 Texture study</div><h2>一幅画，四种信息</h2>
+<div class="tabs" aria-label="切换贴图">
+<button data-layer="0" aria-pressed="false">原画</button><button data-layer="1" aria-pressed="true">深度</button><button data-layer="2" aria-pressed="false">法线</button><button data-layer="3" aria-pressed="false">粗糙度</button></div>
+<div class="detail" aria-live="polite"><h3 id="label">深度贴图</h3><p id="note">白近黑远。将灰度换算成顶点的高度，让人物和手牌从菱格背景中浮出来。</p></div>
+<div id="promptbox"><div class="prompthead"><span>英文参考提示词 · 补写</span><button id="copyBtn"><svg><use href="#copy"/></svg><span>复制提示词</span></button></div>
+<p id="prompt" lang="en">Based on the reference image, generate a strictly pixel-aligned grayscale monocular depth map. Preserve the exact framing, aspect ratio, silhouettes, and object proportions. White represents the closest foreground, gray represents intermediate depth, and black represents the farthest background. Keep the playing card and hand in front of the character, with the diamond-patterned background behind her. Use smooth geometric depth gradients. No ink outlines, original colors, lighting, or cast shadows.</p>
+<small>生成工具由项目方注明为 Gemini Nano Banana 3。复现时请随提示词上传同一张原画。</small></div>
+</div></section></div>
+<section id="compare" class="wrap">
+<div class="kicker">03　 /　 Two takes</div><h2>从轻摆到环绕</h2>
+<div class="versions"><video id="both" muted loop controls playsinline preload="metadata" poster="images/compare.jpg" src="media/compare.mp4" aria-label="V1 与 V2 同步对照"></video>
+<div class="versions-text">
+<p>拖动进度条，观察同一帧里的皇冠、纸牌和月相。</p>
+<h3>V1　<span>±7.3°</span></h3>
+<p>正交镜头，六盏灯。小幅侧移，保留原画的平面构图。</p>
+<h3>V2　<span>±18°</span></h3>
+<p>长焦透视，八盏灯。加入俯仰和推近，再让轮廓光、条形灯与斜向扫光分时经过牌面。</p>
+<button id="freeze" class="under">暂停在第 46 帧　→</button>
+</div></div></section>
+<div class="band end"><section id="download" class="wrap"><div class="kicker">04　 /　 Project files</div>
+<div class="linehead"><h2>打开工程，亲手试光</h2><a class="btn" href="https://github.com/ling99LL/hearts-and-moons-blender/releases/download/v1.0.0/hearts-and-moons-blender.zip"><svg><use href="#down"/></svg>下载完整工程 <small>ZIP</small></a></div>
+<p>单独打开 V2 就能调整摆幅和灯光。若要继续剪辑，请解压完整工程，打开 blender/tutorial.blend，保持媒体目录结构。</p>
+<div class="files"><a href="https://github.com/ling99LL/hearts-and-moons-blender/releases/download/v1.0.0/V1.blend">V1.blend <span>原版　↓</span></a><a href="https://github.com/ling99LL/hearts-and-moons-blender/releases/download/v1.0.0/V2.blend">V2.blend <span>流光　↓</span></a><a href="https://github.com/ling99LL/hearts-and-moons-blender#readme">GitHub <span>制作说明与脚本　↗</span></a></div></section></div>
+<footer class="wrap"><div><a class="brand" href="#home"><img src="seal.svg" width="28" height="32" alt="">Hearts &amp; Moons</a><p>原画由项目方提供 · 作品编号 152729589</p></div>
+<div><a href="https://github.com/ling99LL/hearts-and-moons-blender/blob/main/ASSET_NOTICE.md">素材署名与使用说明 ↗</a><p>ling99LL　·　2026　/　脚本与网页代码使用 MIT 许可</p></div></footer>
+</body></html>
