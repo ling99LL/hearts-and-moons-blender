@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+*.blend@
+*.log
+.env
+.env.*
+.venv/
+node_modules/
+rebuild/
+renders/
+BL_proxy/
+.DS_Store
+Thumbs.db
+*.zip
+Hearts-and-Moons-1080p.mp4

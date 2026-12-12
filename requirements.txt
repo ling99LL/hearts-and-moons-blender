@@ -1,0 +1,5 @@
+numpy==2.4.6
+av==18.1.1
+skia-python==144.1
+qrcode==8.2
+requests==2.34.2
